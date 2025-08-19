@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Password Generator</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+
+        <div class="password-box">
+            <input type="text" id="password" readonly placeholder="Click Generate" />
+            <button class="copy-btn" onclick="copyPassword()">Copy</button>
+        </div>
+
+        <div class="options">
+            <div class="grid-options">
+                <div class="option">
+                    <span>Uppercase</span>
+                    <label class="switch">
+                        <input type="checkbox" id="uppercase" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>Lowercase</span>
+                    <label class="switch">
+                        <input type="checkbox" id="lowercase" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>Numbers</span>
+                    <label class="switch">
+                        <input type="checkbox" id="numbers" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>Symbols</span>
+                    <label class="switch">
+                        <input type="checkbox" id="symbols" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="length-container">
+                <span>Password Length:</span>
+                <b id="lengthValue">12</b>
+            </div>
+            <input type="range" id="length" min="4" max="20" value="12" oninput="updateLengthValue()" />
+        </div>
+
+        <button class="generate-btn" onclick="generatePassword()">Generate Password</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
